@@ -20,7 +20,10 @@ def main():
             
         print(f"Image successfully fetched: {filename}")
         print(f"Image saved to {filepath}")
-        
+    except requests.exceptions.ConnectionError:
+        print("Connection error!!. Please check your internet.")
+    except requests.exceptions.Timeout:
+        print("Request timed out. Try again later!")  
     except requests.exceptions.MissingSchema:
         print("Invalid URL! Please include http:// or https://")
     except requests.exceptions.HTTPError as e:
